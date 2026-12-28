@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["adminId"])) {
 
         $_SESSION["admin_logged_in"] = true;
 
-        header("Location: index.php");
+        header("Location: dashboard.php");
         exit();
 
     } 
