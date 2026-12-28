@@ -272,18 +272,11 @@ document.addEventListener("DOMContentLoaded", function() {
         );
 
 
-        // Empty Cart
-
-        cart = [];
-
         saveCart(cart);
 
-        displayCart();
 
-
-        // Go To Receipt Page
-
-        window.location.href = "receipt.html";
+        alert("Do You Want to Print Receipt ?");
+        window.location.href = "http://localhost/WebTechProject_G1/receipt.php";
 
     });
 
