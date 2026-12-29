@@ -1,0 +1,72 @@
+/* For Manager */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Main Heading */
+
+h1 {
+    background-color: #263b5e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+
+h2 {
+    text-align: center;
+    color: #263b5e;
+    margin-bottom: 30px;
+}
+
+
+
+.section {
+    background-color: white;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+
+h3 {
+    color: #263b5e;
+    border-bottom: 2px solid #263b5e;
+    padding-bottom: 10px;
+}
+
+
+
+.item {
+    padding: 12px;
+    border-bottom: 1px solid #eeeeee;
+    color: #333333;
+}
+
+.item:hover {
+    background-color: #f4f6f9;
+}
+
+
+.logout {
+    display: block;
+    width: 100px;
+    margin: 25px auto;
+    padding: 12px;
+    text-align: center;
+    background-color: #263b5e;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.logout:hover {
+    background-color: #14243d;
+}
