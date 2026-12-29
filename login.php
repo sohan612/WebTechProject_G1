@@ -4,6 +4,7 @@
 session_start();
 
 $adminError = "";
+$managerError = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["adminId"])) {
 
@@ -26,6 +27,33 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["adminId"])) {
     else {
 
         $adminError = "Invalid Admin ID or Password!";
+
+    }
+
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["managerId"])) {
+
+    $managerId = trim($_POST["managerId"]);
+    $managerPassword = $_POST["managerPassword"];
+
+    if (empty($managerId) || empty($managerPassword)) {
+
+        $managerError = "Please enter Manager ID and Password.";
+
+    }
+    elseif ($managerId == "manager" && $managerPassword == "manager123") {
+
+        $_SESSION["manager_logged_in"] = true;
+
+        header("Location: manager.php");
+        exit();
+
+    }
+    else {
+
+        $managerError = "Invalid Manager ID or Password!";
 
     }
 
@@ -97,53 +125,107 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["adminId"])) {
 
                 </div>
 
+                <div class="login-card">
+
+                    <div class="login-icon">👨‍💻</div>
+
+                    <h2>Manager</h2>
+
+                    <p>View products, customers and categories.</p>
+
+                    <button type="button" class="secondary-button"
+                        onclick="showSection('managerLogin')">
+                        Login as Manager
+                    </button>
+
+                </div>
+
             </div>
 
 
             <!-- Admin Login -->
   
-<!-- Admin Login -->
-<div class="auth-form" id="adminLogin"
-    style="display:<?php echo !empty($adminError) ? 'block' : 'none'; ?>;">
+               
+        <div class="auth-form" id="adminLogin"
+          style="display:<?php echo !empty($adminError) ? 'block' : 'none'; ?>;">
 
-    <h2>Admin Login</h2>
+              <h2>Admin Login</h2>
 
-    <form id="adminLoginForm"
-        action="login.php" method="POST">
+                 <form id="adminLoginForm"
+                 action="login.php" method="POST">
 
-        <input type="text"
-            id="adminId"
-            name="adminId"
-            placeholder="Admin User ID"
-            required>
+                     <input type="text"
+                        id="adminId"
+                        name="adminId"
+                        placeholder="Admin User ID"
+                        required>
 
-        <input type="password"
-            id="adminPassword"
-            name="adminPassword"
-            placeholder="Admin Password"
-            required>
+                    <input type="password"
+                        id="adminPassword"
+                        name="adminPassword"
+                        placeholder="Admin Password"
+                        required>
 
-        <button type="submit">Login</button>
+                    <button type="submit">Login</button>
 
-        <?php if (!empty($adminError)) { ?>
+                    <?php if (!empty($adminError)) { ?>
 
-            <p class="message" style="color:red;">
-                <?php echo htmlspecialchars($adminError); ?>
-            </p>
+                     <p class="message" style="color:red;">
+                       <?php echo htmlspecialchars($adminError); ?>
+                     </p>
 
-        <?php } ?>
+                    <?php } ?>
 
-    </form>
+                </form>
 
-    <button type="button"
-        class="back-button"
-        onclick="showSection('accountSelection')">
+                <button type="button"
+                    class="back-button"
+                    onclick="showSection('accountSelection')">
 
-        Back
+                    Back
 
-    </button>
+                </button>
 
-</div>
+            </div>
+
+
+            <!-- Manager Login -->
+
+            <div class="auth-form" id="managerLogin"
+                style="display:<?php echo !empty($managerError) ? 'block' : 'none'; ?>;">
+
+                <h2>Manager Login</h2>
+
+                <form action="login.php" method="POST">
+
+                    <input type="text"
+                        name="managerId"
+                        placeholder="Manager User ID"
+                        required>
+
+                    <input type="password"
+                        name="managerPassword"
+                        placeholder="Manager Password"
+                        required>
+
+                    <button type="submit">Login</button>
+
+                    <?php if (!empty($managerError)) { ?>
+
+                        <p class="message" style="color:red;">
+                            <?php echo htmlspecialchars($managerError); ?>
+                        </p>
+
+                    <?php } ?>
+
+                </form>
+
+                <button type="button" class="back-button"
+                    onclick="showSection('accountSelection')">
+                    Back
+                </button>
+
+            </div>
 
 
 
