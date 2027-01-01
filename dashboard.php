@@ -181,7 +181,7 @@ if (!isset($_SESSION["admin_logged_in"]) || $_SESSION["admin_logged_in"] !== tru
 
                 </div>
 
-                <a href="products.html" class="text-link">
+                <a href="products_mvc.php" class="text-link">
                     View Products →
                 </a>
 

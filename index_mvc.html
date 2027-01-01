@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Bazaaar | Shopping Management System</title>
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="site-header">
+
+        <a class="brand" href="index_mvc.html">Smart Bazaaar</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            
+        </button>
+
+        <!-- Navigation Menu -->
+        <nav id="mainNav">
+
+            <a class="active" href="index_mvc.html">Home</a>
+
+            <a href="dashboard_mvc.php">Dashboard</a>
+
+            <a href="products_mvc.php">Products</a>
+
+            <a href="cart_mvc.php">
+                Cart
+                <span class="cart-count" id="navCartCount">0</span>
+            </a>
+
+            <a href="admin_mvc.php">Admin</a>
+            <button onclick="window.location.href='logout_mvc.php'">Exit</button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Main Section -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    SHOP SMART · LIVE BETTER
+                </span>
+
+                <h1>
+                    Everything you need,
+                    <br>
+                    <span>all in one place.</span>
+                </h1>
+
+                <p>
+                    Explore products, manage your shopping cart
+                    and enjoy a simple shopping experience.
+                </p>
+
+                <a class="btn btn-light" href="products_mvc.php">
+                    Explore Products
+                </a>
+
+            </div>
+
+
+            <div class="hero-art">
+
+                <div class="hero-circle">
+                    🛍️
+                </div>
+
+                <div class="floating-tag">
+                    Your daily shopping made easy here
+                </div>
+
+            </div>
+
+        </section>
+
+
+       
+
+
+        <!-- Benefits Section -->
+        <section class="benefits">
+
+            <div>
+
+                <span>🚚</span>
+
+                <h3>Easy Shopping</h3>
+
+                <p>
+                    Find products without hassle.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <span>🔒</span>
+
+                <h3>Simple Management</h3>
+
+                <p>
+                    Your cart is saved in this browser.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <span>💡</span>
+
+                <h3>Gadgets</h3>
+
+                <p>
+                    Explore The Digital World.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer Section -->
+    <footer>
+
+        <p>
+            © 2026 Smart Bazaaar · Shopping Management System
+        </p>
+
+        <p>
+            email : work.sohanur@gmail.com
+        </p>
+
+    </footer>
+     
+
+    <script>
+
+        const menuToggle = document.getElementById("menuToggle");
+        const mainNav = document.getElementById("mainNav");
+
+        if (menuToggle && mainNav) {
+
+            menuToggle.addEventListener("click", function() {
+
+                mainNav.classList.toggle("show");
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
