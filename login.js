@@ -4,7 +4,8 @@ function showSection(sectionId) {
         "accountSelection",
         "adminLogin",
         "customerLogin",
-        "customerRegister"
+        "customerRegister",
+        "managerLogin"
     ];
 
     sections.forEach(function(id) {
